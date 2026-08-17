@@ -1,0 +1,23 @@
+name: Web delivery audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 7 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: CodeVeloHQ/web-delivery-audit@v0
+        with:
+          config: web-delivery-audit.yaml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-delivery-report
+          path: reports/

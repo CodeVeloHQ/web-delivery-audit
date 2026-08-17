@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/CodeVeloHQ/web-delivery-audit/schema/config.schema.json",
+  "title": "Web Delivery Audit configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "targets"],
+  "properties": {
+    "version": { "const": 1 },
+    "targets": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["name", "url"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "format": "uri", "pattern": "^https?://" }
+        }
+      }
+    },
+    "expectations": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "https_only": { "type": "boolean" },
+        "canonical_host": { "type": "string", "minLength": 1 },
+        "maximum_redirects": { "type": "integer", "minimum": 0 },
+        "maximum_response_time_ms": { "type": "number", "minimum": 0 },
+        "allowed_statuses": { "type": "array", "items": { "type": "integer", "minimum": 100, "maximum": 599 } }
+      }
+    },
+    "tls": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "minimum_days_remaining": { "type": "number", "minimum": 0 },
+        "minimum_version": { "enum": ["TLSv1", "TLSv1.1", "TLSv1.2", "TLSv1.3"] }
+      }
+    },
+    "headers": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "required": { "type": "object", "additionalProperties": { "type": ["boolean", "string"] } }
+      }
+    },
+    "resources": { "type": "array", "items": { "type": "string" } },
+    "settings": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "output_directory": { "type": "string", "minLength": 1 },
+        "timeout_ms": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  }
+}

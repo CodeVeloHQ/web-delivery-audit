@@ -1,0 +1,21 @@
+{
+  "name": "@codevelo/web-delivery-audit",
+  "version": "0.1.0",
+  "description": "Configuration-driven DNS, TLS, HTTP, header, and public-resource audits.",
+  "type": "module",
+  "bin": { "web-delivery-audit": "src/cli.js" },
+  "scripts": {
+    "audit": "node src/cli.js",
+    "test": "node --test",
+    "check": "node --check src/cli.js && node --check src/config.js && node --check src/probe.js && node --check src/evaluate.js && node --check src/report.js && node --test"
+  },
+  "engines": { "node": ">=22.19" },
+  "keywords": ["dns", "tls", "security-headers", "delivery-audit", "deployment-verification"],
+  "license": "MIT",
+  "author": "CodeVelo",
+  "repository": { "type": "git", "url": "git+https://github.com/CodeVeloHQ/web-delivery-audit.git" },
+  "bugs": { "url": "https://github.com/CodeVeloHQ/web-delivery-audit/issues" },
+  "homepage": "https://github.com/CodeVeloHQ/web-delivery-audit#readme",
+  "files": ["src", "schema", "config.example.yaml"],
+  "dependencies": { "yaml": "2.9.0" }
+}

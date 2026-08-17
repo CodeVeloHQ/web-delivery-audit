@@ -1,0 +1,22 @@
+name: CodeVelo Web Delivery Audit
+description: Audit DNS, TLS, HTTP delivery, security headers, and required public resources.
+inputs:
+  config:
+    description: Path to the audit YAML configuration.
+    required: true
+    default: web-delivery-audit.yaml
+  output:
+    description: Report output directory.
+    required: false
+    default: reports
+runs:
+  using: docker
+  image: Dockerfile
+  args:
+    - --config
+    - ${{ github.workspace }}/${{ inputs.config }}
+    - --output
+    - ${{ github.workspace }}/${{ inputs.output }}
+branding:
+  icon: shield
+  color: blue

@@ -1,0 +1,29 @@
+version: 1
+
+targets:
+  - name: Example website
+    url: https://example.com/
+
+expectations:
+  https_only: true
+  canonical_host: example.com
+  maximum_redirects: 1
+  maximum_response_time_ms: 1500
+  allowed_statuses: [200]
+
+tls:
+  minimum_days_remaining: 21
+  minimum_version: TLSv1.2
+
+headers:
+  required:
+    strict-transport-security: true
+    x-content-type-options: nosniff
+    referrer-policy: true
+
+resources:
+  - /robots.txt
+
+settings:
+  output_directory: reports
+  timeout_ms: 10000
